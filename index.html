@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraLibrary - Elegant Book Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Falling Flower Petals Animation Container -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="brand-title"><i class="fa-solid fa-seedling brand-icon"></i> FloraLibrary</h1>
+            <p class="brand-subtitle">Premium Digital Library with elegant floral aesthetics</p>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="main-content">
+            <!-- Left Side: Control Board & Console -->
+            <section class="control-panel">
+                <!-- Library Actions Card -->
+                <div class="card glass action-card">
+                    <h3 class="section-title"><i class="fa-solid fa-leaf"></i> Library Controls</h3>
+                    <p class="section-desc">Interact with the library collection or execute terminal commands.</p>
+                    
+                    <div class="action-buttons">
+                        <button type="button" id="viewBtn" class="btn btn-secondary"><i class="fa-solid fa-book-open"></i> 1) View Books</button>
+                        <button type="button" id="borrowActionBtn" class="btn btn-primary"><i class="fa-solid fa-hand-holding-hand"></i> 2) Borrow Book</button>
+                        <button type="button" id="returnActionBtn" class="btn btn-primary"><i class="fa-solid fa-arrow-rotate-left"></i> 3) Return Book</button>
+                        <button type="button" id="exitBtn" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> 4) Exit Library</button>
+                    </div>
+
+                    <!-- Interactive Book Form (Triggers based on Action) -->
+                    <form id="libraryForm" class="library-form hidden">
+                        <div class="form-group">
+                            <label for="bookSelect"><i class="fa-solid fa-list-check"></i> Select a Book</label>
+                            <select id="bookSelect" class="glass-select">
+                                <!-- Options will be dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitActionBtn" class="btn btn-primary">Confirm Action</button>
+                            <button type="button" id="cancelFormBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Simulated Python Console -->
+                <div class="console-card glass" id="consoleCard">
+                    <div class="console-header">
+                        <span class="console-title"><i class="fa-solid fa-terminal"></i> Python console stdout</span>
+                        <span class="console-dot-group">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </span>
+                    </div>
+                    <div class="console-body" id="consoleOutput">
+&gt;_ python library.py
+please select from below
+1)view book
+2)borrow book
+3)return book
+4)exit libary
+
+Awaiting user choice (click a library control button)...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Library Shelf (Book Collection Grid) -->
+            <section class="shelf-panel">
+                <div class="shelf-header">
+                    <h3 class="section-title"><i class="fa-solid fa-book-bookmark"></i> The Library Shelf</h3>
+                    <div class="stats-badge-group">
+                        <span class="stats-badge"><i class="fa-solid fa-square-poll-horizontal"></i> Total: <span id="totalBooksCount">2</span></span>
+                        <span class="stats-badge"><i class="fa-solid fa-circle-check"></i> Available: <span id="availBooksCount">2</span></span>
+                    </div>
+                </div>
+                
+                <!-- Book Cards Grid -->
+                <div class="book-grid" id="bookGrid">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Add Book Card -->
+                <div class="card glass add-book-card">
+                    <h4 class="section-title"><i class="fa-solid fa-circle-plus"></i> Donate a Book</h4>
+                    <form id="addBookForm" class="add-book-form">
+                        <div class="form-row">
+                            <div class="form-group two-thirds">
+                                <label for="newTitle">Book Title</label>
+                                <input type="text" id="newTitle" placeholder="e.g. A Good Girl's Guide to Murder" required autocomplete="off">
+                            </div>
+                            <div class="form-group one-third">
+                                <label for="newAuthor">Author</label>
+                                <input type="text" id="newAuthor" placeholder="e.g. Holly Jackson" required autocomplete="off">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Add to Shelf</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 FloraLibrary. Built with ❤️ and Python logic.</p>
+        </footer>
+    </div>
+
+    <!-- Core Script -->
+    <script src="app.js"></script>
+</body>
+</html>
